@@ -93,8 +93,11 @@ export default function App() {
     });
   }, [data, family, query]);
 
-  const selected: ChainSnapshot | null =
-    data?.chains.find((c) => c.id === selectedId) || filtered[0] || null;
+  const selected: ChainSnapshot | null = useMemo(() => {
+    const inFilter = filtered.find((c) => c.id === selectedId);
+    if (inFilter) return inFilter;
+    return filtered[0] || null;
+  }, [filtered, selectedId]);
 
   const histMax = Math.max(
     1,

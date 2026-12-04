@@ -95,11 +95,13 @@ select {
 
 .hero-visual {
   position: absolute;
-  inset: 8% -4% auto;
+  inset: 12% -4% auto 28%;
   height: min(58vh, 520px);
   border-radius: 0;
   pointer-events: none;
   z-index: 0;
+  mask-image: linear-gradient(90deg, transparent 0%, black 28%, black 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 28%, black 100%);
 }
 
 .wave-canvas {
